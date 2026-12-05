@@ -1,0 +1,25 @@
+[Unit]
+Description=Kobo-Dashboard (TRMNL-kompatibler Server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kobodash
+Group=kobodash
+WorkingDirectory=/opt/kobodash
+EnvironmentFile=-/etc/kobodash/kobodash.env
+Environment=KOBODASH_CONFIG=/etc/kobodash/config.yaml
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/kobodash/.venv/bin/python -m kobodash serve --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=10
+# Etwas Härtung
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/kobodash
+
+[Install]
+WantedBy=multi-user.target
