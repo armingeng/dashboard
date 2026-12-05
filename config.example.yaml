@@ -1,0 +1,71 @@
+# Kobo-Dashboard – Beispielkonfiguration
+#
+# Kopie nach /etc/kobodash/config.yaml (macht deploy/install.sh automatisch).
+# Diese Datei NIE mit echten Zugangsdaten ins Repo einchecken!
+#
+# Jeder Wert darf ${VARIABLE} enthalten. Die Variablen stehen dann in
+# /etc/kobodash/kobodash.env (siehe deploy/kobodash.env.example).
+
+timezone: Europe/Berlin
+
+# Ein oder mehrere Kobos. id und token tragen Sie identisch in die
+# config.json auf dem Kobo ein (TrmnlId / TrmnlToken).
+devices:
+  - id: kobo-forma
+    token: ${KOBODASH_DEVICE_TOKEN}
+    # Kobo Forma hochkant: 1440 x 1920. Quer: width 1920, height 1440
+    # (dann auf dem Kobo "ImageRotate": 90 setzen).
+    width: 1440
+    height: 1920
+    # Bildschirme, die nacheinander gezeigt werden (bei jeder Abfrage der nächste)
+    screens: [today, week]
+
+refresh:
+  seconds: 900          # alle 15 Minuten ein neues Bild
+  night_start: "21:00"  # nachts schläft der Kobo durch bis night_end (spart Akku)
+  night_end: "06:00"    # zum Abschalten beide Zeilen leer lassen: night_start: ""
+
+cache_minutes: 10       # so oft holt der Server Kalender/Trello/Wetter neu
+
+week:
+  start: monday         # monday = aktuelle Kalenderwoche, today = die nächsten 7 Tage
+  compact_weekend: true # Samstag/Sonntag bekommen weniger Platz
+
+google:
+  calendars:
+    # Google Kalender → Einstellungen → Kalender → "Geheime Adresse im iCal-Format"
+    - name: Arbeit
+      ics_url: ${ICS_ARBEIT}
+    # - name: Privat
+    #   ics_url: ${ICS_PRIVAT}
+    #
+    # Trello-Kalender-Power-Up (iCalendar-Feed) geht auch hier. Einträge werden
+    # dann als Fälligkeit (◆) und bei den Aufgaben angezeigt:
+    # - name: Trello
+    #   ics_url: ${ICS_TRELLO}
+    #   deadlines: true
+
+trello:
+  # Optional: für Aufgabenlisten (z. B. "Heute") die Trello-API.
+  # Key/Token aus der Env-Datei (TRELLO_KEY / TRELLO_TOKEN).
+  key: ${TRELLO_KEY}
+  token: ${TRELLO_TOKEN}
+  only_my_cards: false   # true = nur Karten, denen Sie zugewiesen sind
+  boards: []
+  # boards:
+  #   - id: AbCdEf12          # aus der Board-URL: trello.com/b/AbCdEf12/name
+  #     lists: ["Heute", "Diese Woche"]   # werden als Aufgaben gezeigt
+  #     due_cards: true       # Karten mit Fälligkeit im Kalender zeigen
+
+weather:
+  # Optional, kostenlos über Open-Meteo. Leer lassen = kein Wetter.
+  latitude: 48.78
+  longitude: 9.18
+  name: Stuttgart
+
+# Wo gerenderte Bilder abgelegt werden
+data_dir: /var/lib/kobodash
+
+# fonts:
+#   regular: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+#   bold: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf

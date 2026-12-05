@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Eigene Konfiguration mit Zugangsdaten – niemals committen!
+config.yaml
+*.env
+!deploy/kobodash.env.example
+
+# Laufzeitdaten
+var/
+images/

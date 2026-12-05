@@ -1,0 +1,14 @@
+{
+    "TrmnlId": "kobo-forma",
+    "TrmnlToken": "HIER-DEN-GERAETE-TOKEN-EINTRAGEN",
+    "TrmnlApiUrl": "http://192.168.178.50:8080/api",
+    "AppendApiPath": "true",
+    "DebugToScreen": 0,
+    "LogToServer": "WARN",
+    "LoopMaxIteration": 0,
+    "ConnectedGracePeriod": 5,
+    "ImageFormat": "png",
+    "ImageRotate": 0,
+    "IgnoreCurlErrors": "true",
+    "WpaNetworkId": "-1"
+}
